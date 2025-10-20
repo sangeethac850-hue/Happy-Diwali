@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Diwali Card</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f7e6c9; /* Light festive background */
+            text-align: center;
+        }
+
+        .card-container {
+            background-color: #ffffff;
+            border: 15px solid #ff9933; /* Saffron border */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #cc0000; /* Deep Red */
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .diya {
+            font-size: 6em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px #ffcc00);
+        }
+
+        .diya:hover {
+            transform: scale(1.1);
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #333;
+            height: 0; /* Initially hidden */
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s ease-out;
+            padding: 0 10px;
+        }
+
+        /* Style for the visible state */
+        .show-message {
+            height: auto !important; /* Allow content to dictate height */
+            opacity: 1 !important;
+            padding: 10px 10px 0 10px !important;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <h1>Shubh Deepawali!</h1>
+
+        <span class="diya" id="diya-icon" onclick="revealMessage()">
+            🪔
+        </span>
+        <p style="color:#666; font-style: italic;">(Click the Diya to light the message!)</p>
+        
+        <div id="message">
+            **May your life be illuminated with joy, prosperity, and endless blessings. Wishing you and your family a very Happy and Prosperous Diwali!** <br><br>
+            From,
+            [Sangeetha]
+        </div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            const messageElement = document.getElementById('message');
+            // Toggle the 'show-message' class
+            messageElement.classList.toggle('show-message');
+
+            // Optional: Change the Diya color/size slightly when clicked
+            const diyaElement = document.getElementById('diya-icon');
+            if (messageElement.classList.contains('show-message')) {
+                diyaElement.style.color = '#ffaa00'; // Set a color when active
+            } else {
+                diyaElement.style.color = 'inherit'; // Reset color
+            }
+        }
+    </script>
+
+</body>
+</html>
